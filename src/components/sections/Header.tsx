@@ -2,101 +2,133 @@
 
 import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
-import { Search, Code, Phone, Menu, X } from 'lucide-react'
+import { Search, Phone, Menu, X, ArrowRight } from 'lucide-react'
+import { MagneticButton } from '@/components/ui/MagneticButton'
 
 interface HeaderProps {
   onOpenTracker: () => void
   onOpenPromptInspector: () => void
 }
 
-export function Header({ onOpenTracker, onOpenPromptInspector }: HeaderProps) {
+const NAV_LINKS = [
+  { href: '#hero', label: 'Home' },
+  { href: '#services', label: 'Services' },
+  { href: '#network', label: 'Network' },
+  { href: '#how-it-works', label: 'How It Works' },
+  { href: '#pricing', label: 'Pricing' },
+  { href: '#why-us', label: 'Why Us' },
+  { href: '#contact', label: 'Contact' },
+]
+
+export function Header({ onOpenTracker }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40)
-    }
-    window.addEventListener('scroll', handleScroll)
+    const handleScroll = () => setScrolled(window.scrollY > 40)
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white/95 backdrop-blur-md border-b border-slate-200 py-3 shadow-md' : 'bg-transparent py-5'
-        }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        scrolled
+          ? 'glass-dark border-b border-white/10 py-3 shadow-2xl shadow-black/40'
+          : 'bg-transparent py-5'
+      }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Logo & Brand */}
-          <a href="#" className="flex items-center gap-3 group">
-            <div className="w-11 h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-md shadow-[#ff7300]/15 group-hover:scale-105 transition-transform overflow-hidden p-1">
-              <Image src="/logo.png" alt="Trackship Logo" width={44} height={44} className="w-full h-full object-contain" />
+          <a href="#hero" className="flex items-center gap-3 group" aria-label="Trackship Home">
+            <div className="relative">
+              <div className="absolute inset-0 rounded-xl bg-[#ff7300]/25 blur-lg group-hover:bg-[#ff7300]/40 transition-all" />
+              <div className="relative w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shadow-lg overflow-hidden p-1 backdrop-blur-xl group-hover:scale-105 transition-transform">
+                <Image src="/logo.png" alt="Trackship Logo" width={44} height={44} className="w-full h-full object-contain" />
+              </div>
             </div>
             <div>
-              <div className="flex items-center gap-1.5">
-                <span className="font-black text-2xl tracking-tight text-slate-900 font-display">TRACKSHIP</span>
+              <div className="font-display font-black text-xl tracking-tight text-white">
+                TRACK<span className="text-gradient-primary">SHIP</span>
               </div>
-              <p className="text-[10px] font-semibold tracking-wider text-slate-500 uppercase">COURIER & LOGISTICS</p>
+              <p className="text-[9px] font-semibold tracking-[0.25em] text-slate-500 uppercase">
+                Courier &amp; Logistics
+              </p>
             </div>
           </a>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-8 font-semibold text-sm text-slate-700">
-            <a href="#hero" className="hover:text-[#ff7300] transition-colors">Home</a>
-            <a href="#services" className="hover:text-[#ff7300] transition-colors">Services</a>
-            <a href="#network" className="hover:text-[#ff7300] transition-colors">City Network</a>
-            <a href="#franchise" className="hover:text-[#ff7300] transition-colors">Franchise</a>
-            <a href="#why-us" className="hover:text-[#ff7300] transition-colors">Why Trackship</a>
-            <a href="#contact" className="hover:text-[#ff7300] transition-colors">Contact</a>
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center gap-7 font-medium text-sm text-slate-300" aria-label="Main navigation">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="relative group hover:text-white transition-colors py-1"
+              >
+                {link.label}
+                <span className="absolute left-0 -bottom-0.5 h-px w-0 bg-gradient-to-r from-[#ff7300] to-[#38bdf8] transition-all duration-300 group-hover:w-full" />
+              </a>
+            ))}
           </nav>
 
-          {/* Right Action Buttons */}
+          {/* Right Actions */}
           <div className="hidden sm:flex items-center gap-3">
-
-            {/* Parcel Tracker Launcher Button */}
-            <button
+            <MagneticButton
               onClick={onOpenTracker}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#005792] hover:bg-[#004270] text-white transition-all hover:scale-105 shadow-md shadow-[#005792]/25"
+              className="btn-secondary !px-4 !py-2.5 text-xs"
+              ariaLabel="Track parcel"
             >
               <Search className="w-4 h-4" />
               <span>Track Parcel</span>
-            </button>
+            </MagneticButton>
 
-            {/* Helpline Call CTA */}
-            <a
+            <MagneticButton
               href="tel:+919136601185"
-              className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#ff7300] to-[#e66000] text-white transition-all hover:scale-105 shadow-lg shadow-[#ff7300]/25"
+              className="btn-primary !px-4 !py-2.5 text-xs"
+              ariaLabel="Call helpline"
             >
               <Phone className="w-4 h-4" />
-              <span>+91 9136601185</span>
-            </a>
+              <span className="hidden xl:inline">+91 91366 01185</span>
+              <span className="xl:hidden">Call</span>
+            </MagneticButton>
           </div>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200"
+            className="lg:hidden p-2.5 rounded-xl bg-white/5 text-slate-200 border border-white/10 hover:bg-white/10 transition-colors"
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white/98 backdrop-blur-xl border-b border-slate-200 px-6 py-6 space-y-4 shadow-xl">
-          <div className="flex flex-col gap-3 font-medium text-slate-800">
-            <a href="#hero" onClick={() => setMobileMenuOpen(false)} className="py-2 border-b border-slate-100">Home</a>
-            <a href="#services" onClick={() => setMobileMenuOpen(false)} className="py-2 border-b border-slate-100">Services</a>
-            <a href="#network" onClick={() => setMobileMenuOpen(false)} className="py-2 border-b border-slate-100">City Network</a>
-            <a href="#franchise" onClick={() => setMobileMenuOpen(false)} className="py-2 border-b border-slate-100">Franchise Package</a>
-            <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="py-2 border-b border-slate-100">Contact</a>
-          </div>
+        <div className="lg:hidden glass-dark border-b border-white/10 px-6 py-6 space-y-4 shadow-2xl">
+          <nav className="flex flex-col gap-3 font-medium text-slate-200" aria-label="Mobile navigation">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-2 border-b border-white/5 hover:text-[#ff7300] transition-colors flex items-center justify-between group"
+              >
+                {link.label}
+                <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity text-[#ff7300]" />
+              </a>
+            ))}
+          </nav>
           <div className="pt-2 flex flex-col gap-3">
             <button
-              onClick={() => { onOpenTracker(); setMobileMenuOpen(false); }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold bg-[#005792] text-white shadow-md"
+              onClick={() => {
+                onOpenTracker()
+                setMobileMenuOpen(false)
+              }}
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl btn-primary text-xs"
             >
               <Search className="w-4 h-4" />
               <span>Track Parcel Live</span>

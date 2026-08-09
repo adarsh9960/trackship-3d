@@ -1,10 +1,15 @@
 'use client'
 
 import React, { useState } from 'react'
-import { ChevronDown, Star, MessageSquare, HelpCircle } from 'lucide-react'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import { Autoplay, Pagination } from 'swiper/modules'
+import { ChevronDown, Star, MessageSquare, HelpCircle, Quote } from 'lucide-react'
+import { SectionHeading } from '@/components/ui/SectionHeading'
+import { useScrollReveal } from '@/lib/use-scroll-reveal'
 
 export function TestimonialsFaq() {
   const [openFaq, setOpenFaq] = useState<number | null>(0)
+  const ref = useScrollReveal({ stagger: 0.1, y: 36 })
 
   const faqs = [
     {
@@ -35,99 +40,137 @@ export function TestimonialsFaq() {
       role: 'Franchise Partner (Mumbai, Malad)',
       text: 'Starting a Trackship Courier Point was the best business decision. Setup was smooth, software is fast, and monthly parcel volume exceeded 1,500 units in month two!',
       rating: 5,
+      initials: 'VA',
     },
     {
       name: 'Priya Sundaram',
       role: 'Supply Chain Head (Pharma Enterprise)',
       text: 'Trackship cold chain logistics keeps our vaccine shipments under 4°C with 100% compliance. Their real-time GPS sensors give us total peace of mind.',
       rating: 5,
+      initials: 'PS',
     },
     {
       name: 'Rohan Mehta',
       role: 'E-Commerce Merchant (Delhi NCR)',
       text: 'B2B shipping rates are unbeatable and COD settlements are deposited right on time. Highly recommended for any growing Indian startup.',
       rating: 5,
+      initials: 'RM',
+    },
+    {
+      name: 'Sunita Rao',
+      role: 'Franchise Partner (Bengaluru)',
+      text: 'The 3D tracking demo sold my customers instantly. They can literally watch their parcels move. Retention and repeat bookings have doubled.',
+      rating: 5,
+      initials: 'SR',
     },
   ]
 
   return (
-    <section className="relative py-28 z-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* FAQ Section */}
-        <div className="mb-24">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#005792]/10 border border-[#005792]/20 text-[#005792] text-xs font-bold uppercase tracking-wider mb-4">
-              <HelpCircle className="w-3.5 h-3.5" />
-              Frequently Asked Questions
-            </div>
-            <h2 className="text-3xl sm:text-5xl font-black text-slate-900 font-display tracking-tight mb-4">
-              QUESTIONS & ANSWERS
-            </h2>
-            <p className="text-slate-600 text-base sm:text-lg">
-              Everything you need to know about Trackship Logistics services and franchise packages.
-            </p>
-          </div>
+    <section className="relative py-24 sm:py-32 z-10 overflow-hidden">
+      <div className="orb w-[460px] h-[460px] bg-[#38bdf8]/8 top-1/4 -left-56" />
 
-          <div className="max-w-3xl mx-auto space-y-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Testimonials Swiper */}
+        <div className="mb-24">
+          <SectionHeading
+            badge="Partner Reviews"
+            title="What Our Franchise & B2B"
+            highlight="Partners Say"
+            badgeVariant="blue"
+          />
+
+          <div ref={ref} className="max-w-4xl mx-auto">
+            <Swiper
+              modules={[Autoplay, Pagination]}
+              spaceBetween={24}
+              slidesPerView={1}
+              breakpoints={{ 768: { slidesPerView: 2 } }}
+              autoplay={{ delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true }}
+              pagination={{ clickable: true }}
+              loop
+              className="!pb-14"
+              aria-label="Customer testimonials"
+            >
+              {reviews.map((rev, idx) => (
+                <SwiperSlide key={idx}>
+                  <figure
+                    data-reveal
+                    className="h-full rounded-3xl p-7 sm:p-8 bg-gradient-to-b from-white/[0.06] to-white/[0.02] border border-white/10 backdrop-blur-xl flex flex-col justify-between min-h-[300px] hover:border-[#38bdf8]/30 transition-colors duration-500"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-5">
+                        <div className="flex items-center gap-1 text-amber-400">
+                          {Array.from({ length: rev.rating }).map((_, i) => (
+                            <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                          ))}
+                        </div>
+                        <Quote className="w-7 h-7 text-white/10" />
+                      </div>
+                      <blockquote className="text-sm text-slate-300 leading-relaxed mb-6">
+                        &ldquo;{rev.text}&rdquo;
+                      </blockquote>
+                    </div>
+                    <figcaption className="flex items-center gap-3 pt-4 border-t border-white/10">
+                      <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-[#ff7300] to-[#38bdf8] flex items-center justify-center text-white font-bold text-sm shadow-lg">
+                        {rev.initials}
+                      </div>
+                      <div>
+                        <h4 className="text-sm font-bold text-white">{rev.name}</h4>
+                        <p className="text-xs text-slate-500">{rev.role}</p>
+                      </div>
+                    </figcaption>
+                  </figure>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </div>
+        </div>
+
+        {/* FAQ Section */}
+        <div className="max-w-3xl mx-auto">
+          <SectionHeading
+            badge="Frequently Asked Questions"
+            title="Questions &"
+            highlight="Answers"
+          />
+
+          <div ref={ref} className="space-y-4">
             {faqs.map((faq, idx) => {
               const isOpen = openFaq === idx
               return (
                 <div
                   key={idx}
-                  className="rounded-2xl bg-white/95 border border-slate-200 shadow-md overflow-hidden transition-colors"
+                  data-reveal
+                  className={`rounded-2xl border backdrop-blur-xl overflow-hidden transition-all duration-300 ${
+                    isOpen
+                      ? 'bg-white/[0.07] border-[#ff7300]/30 shadow-lg shadow-[#ff7300]/5'
+                      : 'bg-white/[0.03] border-white/10 hover:bg-white/[0.05]'
+                  }`}
                 >
                   <button
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 text-slate-900 font-bold text-base sm:text-lg hover:text-[#ff7300] transition-colors"
+                    className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 text-white font-bold text-base sm:text-lg hover:text-[#ff7300] transition-colors"
+                    aria-expanded={isOpen}
                   >
                     <span>{faq.question}</span>
-                    <ChevronDown className={`w-5 h-5 text-[#ff7300] shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown
+                      className={`w-5 h-5 text-[#ff7300] shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
+                    />
                   </button>
-                  {isOpen && (
-                    <div className="px-5 sm:px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
-                      {faq.answer}
+                  <div
+                    className={`grid transition-all duration-300 ease-out ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="px-5 sm:px-6 pb-6 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-4">
+                        {faq.answer}
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               )
             })}
-          </div>
-        </div>
-
-        {/* Testimonials Section */}
-        <div>
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ff7300]/10 border border-[#ff7300]/30 text-[#ff7300] text-xs font-bold uppercase tracking-wider mb-4">
-              <MessageSquare className="w-3.5 h-3.5" />
-              Partner Reviews
-            </div>
-            <h2 className="text-3xl sm:text-5xl font-black text-slate-900 font-display tracking-tight mb-4">
-              WHAT OUR FRANCHISE & B2B PARTNERS SAY
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {reviews.map((rev, idx) => (
-              <div key={idx} className="p-8 rounded-3xl bg-white/95 border border-slate-200 shadow-xl hover:shadow-2xl hover:border-[#ff7300]/30 flex flex-col justify-between transition-all">
-                <div>
-                  <div className="flex items-center gap-1 text-amber-500 mb-4">
-                    {Array.from({ length: rev.rating }).map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                    ))}
-                  </div>
-                  <p className="text-sm text-slate-700 italic mb-6">&quot;{rev.text}&quot;</p>
-                </div>
-                <div className="flex items-center gap-3 pt-4 border-t border-slate-100">
-                  <div className="w-10 h-10 rounded-full bg-[#005792] flex items-center justify-center text-white font-bold text-sm shadow-md">
-                    {rev.name.charAt(0)}
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-slate-900">{rev.name}</h4>
-                    <p className="text-xs text-slate-500">{rev.role}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </div>

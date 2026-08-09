@@ -117,66 +117,76 @@ export function LogisticsHighway({ speed = 1 }: LogisticsHighwayProps) {
 
   return (
     <group position={[0, 0, 0]}>
-      {/* Landscape Grass Field Ground (Left & Right) */}
+      {/* Night Landscape Ground */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0]} receiveShadow>
         <planeGeometry args={[250, 300]} />
-        <meshStandardMaterial color="#22c55e" roughness={0.95} metalness={0.0} />
+        <meshStandardMaterial color="#071019" roughness={1} metalness={0} />
       </mesh>
 
-      {/* Main Asphalt Highway Surface */}
+      {/* Dark Asphalt Highway Surface */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]} receiveShadow>
         <planeGeometry args={[18, 300]} />
-        <meshStandardMaterial color="#334155" roughness={0.75} metalness={0.1} />
+        <meshStandardMaterial color="#0b1220" roughness={0.85} metalness={0.35} />
       </mesh>
 
-      {/* Highway Concrete Shoulders */}
+      {/* Wet-look reflective shoulders */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[8.5, 0, 0]} receiveShadow>
         <planeGeometry args={[1.2, 300]} />
-        <meshStandardMaterial color="#64748b" roughness={0.6} />
+        <meshStandardMaterial color="#1e293b" roughness={0.3} metalness={0.6} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-8.5, 0, 0]} receiveShadow>
         <planeGeometry args={[1.2, 300]} />
-        <meshStandardMaterial color="#64748b" roughness={0.6} />
+        <meshStandardMaterial color="#1e293b" roughness={0.3} metalness={0.6} />
       </mesh>
 
-      {/* Concrete Highway Guardrails / Barriers */}
-      <mesh position={[9.1, 0.4, 0]} castShadow receiveShadow>
-        <boxGeometry args={[0.3, 0.8, 300]} />
-        <meshStandardMaterial color="#cbd5e1" metalness={0.3} roughness={0.5} />
+      {/* Neon edge strips (glowing orange) */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[9.1, 0.02, 0]}>
+        <planeGeometry args={[0.18, 300]} />
+        <meshBasicMaterial color="#ff7300" />
       </mesh>
-      <mesh position={[-9.1, 0.4, 0]} castShadow receiveShadow>
-        <boxGeometry args={[0.3, 0.8, 300]} />
-        <meshStandardMaterial color="#cbd5e1" metalness={0.3} roughness={0.5} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-9.1, 0.02, 0]}>
+        <planeGeometry args={[0.18, 300]} />
+        <meshBasicMaterial color="#ff7300" />
       </mesh>
 
-      {/* Solid Yellow Edge Markings */}
+      {/* Guardrails (dark metal) */}
+      <mesh position={[9.4, 0.4, 0]} castShadow receiveShadow>
+        <boxGeometry args={[0.3, 0.8, 300]} />
+        <meshStandardMaterial color="#1e293b" metalness={0.9} roughness={0.35} />
+      </mesh>
+      <mesh position={[-9.4, 0.4, 0]} castShadow receiveShadow>
+        <boxGeometry args={[0.3, 0.8, 300]} />
+        <meshStandardMaterial color="#1e293b" metalness={0.9} roughness={0.35} />
+      </mesh>
+
+      {/* Glowing Blue Lane Edge Markings */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[7.8, 0.01, 0]}>
         <planeGeometry args={[0.2, 300]} />
-        <meshBasicMaterial color="#f59e0b" />
+        <meshBasicMaterial color="#38bdf8" />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-7.8, 0.01, 0]}>
-        <planeGeometry args={[0.2, 0.01, 0]} />
-        <meshBasicMaterial color="#f59e0b" />
+        <planeGeometry args={[0.2, 300]} />
+        <meshBasicMaterial color="#38bdf8" />
       </mesh>
 
       {/* Moving Dashed Lane Lines */}
       <group ref={roadLinesRef}>
         {Array.from({ length: 30 }).map((_, i) => (
           <React.Fragment key={i}>
-            {/* Center Dashed Line */}
+            {/* Center Dashed Line (glowing warm) */}
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, i * 10 - 140]}>
               <planeGeometry args={[0.25, 4]} />
-              <meshBasicMaterial color="#ffffff" />
+              <meshBasicMaterial color="#ffb066" />
             </mesh>
-            {/* Left Lane Line */}
+            {/* Left Lane Line (dim) */}
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-3.8, 0.015, i * 10 - 140]}>
               <planeGeometry args={[0.2, 3.5]} />
-              <meshBasicMaterial color="#ffffff" transparent opacity={0.9} />
+              <meshBasicMaterial color="#475569" transparent opacity={0.9} />
             </mesh>
-            {/* Right Lane Line */}
+            {/* Right Lane Line (dim) */}
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[3.8, 0.015, i * 10 - 140]}>
               <planeGeometry args={[0.2, 3.5]} />
-              <meshBasicMaterial color="#ffffff" transparent opacity={0.9} />
+              <meshBasicMaterial color="#475569" transparent opacity={0.9} />
             </mesh>
           </React.Fragment>
         ))}
@@ -189,7 +199,7 @@ export function LogisticsHighway({ speed = 1 }: LogisticsHighwayProps) {
             {/* Tree Trunk */}
             <mesh position={[0, 1.2, 0]} castShadow>
               <cylinderGeometry args={[0.2, 0.35, 2.4, 8]} />
-              <meshStandardMaterial color="#451a03" roughness={0.9} />
+              <meshStandardMaterial color="#1c1206" roughness={0.9} />
             </mesh>
 
             {/* Tree Canopy Layer 1 (Base Foliage) */}
@@ -202,8 +212,8 @@ export function LogisticsHighway({ speed = 1 }: LogisticsHighwayProps) {
                 <coneGeometry args={[2.0, 2.8, 8]} />
               )}
               <meshStandardMaterial
-                color={tree.type === 0 ? '#15803d' : tree.type === 1 ? '#16a34a' : '#22c55e'}
-                roughness={0.8}
+                color={tree.type === 0 ? '#0b2e1c' : tree.type === 1 ? '#0d3521' : '#102a18'}
+                roughness={0.9}
               />
             </mesh>
 
@@ -215,8 +225,8 @@ export function LogisticsHighway({ speed = 1 }: LogisticsHighwayProps) {
                 <sphereGeometry args={[1.1, 8, 8]} />
               )}
               <meshStandardMaterial
-                color={tree.type === 0 ? '#16a34a' : '#22c55e'}
-                roughness={0.7}
+                color={tree.type === 0 ? '#0d3521' : '#102a18'}
+                roughness={0.85}
               />
             </mesh>
           </group>
@@ -226,25 +236,27 @@ export function LogisticsHighway({ speed = 1 }: LogisticsHighwayProps) {
       {/* Photorealistic Buildings & Logistics Center Architecture */}
       {buildingPositions.map((b, idx) => (
         <group key={idx} position={[b.x, 0, b.z]}>
-          {/* Main Building Structure */}
+          {/* Main Building Structure (dark night facade) */}
           <mesh position={[0, b.height / 2, 0]} castShadow receiveShadow>
             <boxGeometry args={[b.width, b.height, b.depth]} />
             <meshStandardMaterial
-              color={b.isWarehouse ? '#f1f5f9' : '#e2e8f0'}
-              metalness={0.3}
-              roughness={0.4}
+              color={b.isWarehouse ? '#0f172a' : '#111c2e'}
+              metalness={0.4}
+              roughness={0.5}
             />
           </mesh>
 
-          {/* Glass Windows / Facade Grid */}
+          {/* Glass Windows / Facade Grid (lit at night) */}
           {!b.isWarehouse && (
             <mesh position={[0, b.height / 2, b.depth / 2 + 0.05]} castShadow>
               <planeGeometry args={[b.width * 0.85, b.height * 0.85]} />
               <meshPhysicalMaterial
-                color="#0284c7"
-                metalness={0.9}
-                roughness={0.1}
-                transmission={0.6}
+                color="#0c4a6e"
+                emissive="#38bdf8"
+                emissiveIntensity={0.45}
+                metalness={0.7}
+                roughness={0.2}
+                transmission={0.5}
                 clearcoat={1.0}
               />
             </mesh>
@@ -253,40 +265,40 @@ export function LogisticsHighway({ speed = 1 }: LogisticsHighwayProps) {
           {/* Warehouse Loading Dock Doors & Accents */}
           {b.isWarehouse && (
             <>
-              {/* Warehouse Red/Orange Brand Accent Stripe */}
+              {/* Warehouse Neon Brand Stripe (glowing) */}
               <mesh position={[0, b.height - 1.5, b.depth / 2 + 0.06]}>
                 <planeGeometry args={[b.width, 1.2]} />
-                <meshStandardMaterial color="#ff7300" metalness={0.5} roughness={0.2} />
+                <meshStandardMaterial color="#ff7300" emissive="#ff7300" emissiveIntensity={0.8} metalness={0.5} roughness={0.2} />
               </mesh>
               {/* Shutter Loading Doors */}
               <mesh position={[0, 2.5, b.depth / 2 + 0.06]}>
                 <planeGeometry args={[b.width * 0.7, 3.5]} />
-                <meshStandardMaterial color="#475569" metalness={0.8} roughness={0.4} />
+                <meshStandardMaterial color="#334155" metalness={0.8} roughness={0.4} />
               </mesh>
             </>
           )}
 
-          {/* Rooftop HVAC Units */}
+          {/* Rooftop HVAC Units (dark) */}
           <mesh position={[0, b.height + 0.5, 0]} castShadow>
             <boxGeometry args={[b.width * 0.4, 1.0, b.depth * 0.4]} />
-            <meshStandardMaterial color="#94a3b8" metalness={0.8} />
+            <meshStandardMaterial color="#1e293b" metalness={0.8} />
           </mesh>
         </group>
       ))}
 
-      {/* Overhead Telemetry Arch Gantry */}
+      {/* Overhead Telemetry Arch Gantry (neon) */}
       <group position={[0, 0, -40]}>
         <mesh position={[-9, 4.5, 0]} castShadow>
           <boxGeometry args={[0.6, 9, 0.6]} />
-          <meshStandardMaterial color="#005792" metalness={0.8} />
+          <meshStandardMaterial color="#0f172a" emissive="#005792" emissiveIntensity={0.5} metalness={0.8} />
         </mesh>
         <mesh position={[9, 4.5, 0]} castShadow>
           <boxGeometry args={[0.6, 9, 0.6]} />
-          <meshStandardMaterial color="#005792" metalness={0.8} />
+          <meshStandardMaterial color="#0f172a" emissive="#005792" emissiveIntensity={0.5} metalness={0.8} />
         </mesh>
         <mesh position={[0, 8.8, 0]} castShadow>
           <boxGeometry args={[18.6, 0.8, 0.6]} />
-          <meshStandardMaterial color="#005792" metalness={0.8} />
+          <meshStandardMaterial color="#0f172a" emissive="#005792" emissiveIntensity={0.5} metalness={0.8} />
         </mesh>
         {archSignTexture && (
           <mesh position={[0, 7.5, 0.35]}>

@@ -39,7 +39,7 @@ export function LogisticsTruck({
     }
   })
 
-  // Canvas texture for Trackship Logo on Trailer sides (Clean Crisp Daylight Edition)
+  // Canvas texture for Trackship Logo on Trailer sides (Neon Night Edition)
   const logoTexture = useMemo(() => {
     if (typeof window === 'undefined') return null
     const canvas = document.createElement('canvas')
@@ -47,34 +47,46 @@ export function LogisticsTruck({
     canvas.height = 256
     const ctx = canvas.getContext('2d')
     if (ctx) {
-      // Crisp White Canvas Background
-      ctx.fillStyle = '#ffffff'
+      // Dark Metallic Trailer Background
+      ctx.fillStyle = '#0f172a'
       ctx.fillRect(0, 0, 512, 256)
 
-      // Navy Accent Border
-      ctx.strokeStyle = '#005792'
-      ctx.lineWidth = 10
+      // Neon Orange Border Glow
+      ctx.strokeStyle = '#ff7300'
+      ctx.lineWidth = 8
+      ctx.shadowColor = '#ff7300'
+      ctx.shadowBlur = 18
       ctx.strokeRect(15, 15, 482, 226)
+      ctx.shadowBlur = 0
 
-      // Gradient accent stripe
+      // Gradient accent stripe (neon)
       const grad = ctx.createLinearGradient(0, 0, 512, 0)
       grad.addColorStop(0, '#ff7300')
-      grad.addColorStop(1, '#005792')
+      grad.addColorStop(1, '#38bdf8')
       ctx.fillStyle = grad
+      ctx.shadowColor = '#38bdf8'
+      ctx.shadowBlur = 12
       ctx.fillRect(25, 200, 462, 18)
+      ctx.shadowBlur = 0
 
-      // Text: TRACKSHIP
-      ctx.fillStyle = '#005792'
+      // Text: TRACKSHIP (neon white)
+      ctx.fillStyle = '#ffffff'
+      ctx.shadowColor = '#38bdf8'
+      ctx.shadowBlur = 16
       ctx.font = '900 48px sans-serif'
       ctx.fillText('TRACKSHIP', 40, 100)
+      ctx.shadowBlur = 0
 
-      // Text: LOGISTICS SERVICES
+      // Text: LOGISTICS SERVICES (orange)
       ctx.fillStyle = '#ff7300'
+      ctx.shadowColor = '#ff7300'
+      ctx.shadowBlur = 10
       ctx.font = '700 32px sans-serif'
       ctx.fillText('LOGISTICS SERVICES', 40, 145)
+      ctx.shadowBlur = 0
 
       // Tagline
-      ctx.fillStyle = '#475569'
+      ctx.fillStyle = '#64748b'
       ctx.font = '600 18px sans-serif'
       ctx.fillText('DELIVERING SPEED & TRUST ACROSS INDIA', 40, 180)
     }
@@ -111,18 +123,18 @@ export function LogisticsTruck({
           />
         </mesh>
 
-        {/* Front Windshield (Photorealistic Physical Glass) */}
+        {/* Front Windshield (Dark Night Glass) */}
         <mesh position={[0, 1.7, -1.11]}>
           <planeGeometry args={[2.1, 1.1]} />
           <meshPhysicalMaterial
-            color="#e0f2fe"
+            color="#0f172a"
             roughness={0.05}
-            metalness={0.1}
-            transmission={0.88}
+            metalness={0.4}
+            transmission={0.75}
             thickness={0.6}
             clearcoat={1.0}
             transparent
-            opacity={0.95}
+            opacity={0.92}
             ior={1.5}
           />
         </mesh>

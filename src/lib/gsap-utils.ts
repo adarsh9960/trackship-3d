@@ -12,21 +12,40 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger)
 }
 
-// Lenis smooth scroll instance
-export const lenis = typeof window !== 'undefined' ? new Lenis({
-  duration: 1.2,
-  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-  lerp: 0.1,
-}) : null
+// Lazily-instantiated Lenis instance (avoid SSR hydration mismatch)
+let lenisInstance: Lenis | null = null
+let isRunning = false
 
-// Raf loop for Lenis
+export function getLenis(): Lenis | null {
+  return lenisInstance
+}
+
+/**
+ * Initialize Lenis smooth scroll. Safe to call multiple times
+ * (idempotent). Call after preloader completes.
+ */
 export function initSmoothScroll() {
   if (typeof window === 'undefined') return
-  function raf(time: number) {
-    lenis?.raf(time)
-    requestAnimationFrame(raf)
-  }
-  requestAnimationFrame(raf)
+  if (isRunning) return
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (reduced) return
+
+  lenisInstance = new Lenis({
+    duration: 1.2,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    lerp: 0.1,
+    smoothWheel: true,
+  })
+
+  // Sync Lenis with ScrollTrigger via gsap ticker (single rAF driver)
+  lenisInstance.on('scroll', ScrollTrigger.update)
+  gsap.ticker.add((time) => {
+    lenisInstance?.raf(time * 1000)
+  })
+  gsap.ticker.lagSmoothing(0)
+
+  isRunning = true
 }
 
 // GSAP utility functions
@@ -156,7 +175,9 @@ export function batchEntrance(selector: string, options = {}) {
 // Cleanup function
 export function killAllScrollTriggers() {
   ScrollTrigger.getAll().forEach((trigger) => trigger.kill())
-  lenis?.destroy()
+  lenisInstance?.destroy()
+  lenisInstance = null
+  isRunning = false
 }
 
 // Reduced motion check
